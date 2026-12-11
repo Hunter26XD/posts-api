@@ -1,0 +1,41 @@
+@base = http://localhost:3000
+
+### 200 - Health (công khai, không cần token)
+GET {{base}}/health
+
+### 401 - Không có token
+GET {{base}}/posts
+
+### 401 - Token sai
+GET {{base}}/posts
+Authorization: Bearer token-gia-mao
+
+### 200 - Xem danh sách bài (An)
+GET {{base}}/posts
+Authorization: Bearer token-an
+
+### 200 - An sửa bài của chính mình (id 1)
+PUT {{base}}/posts/1
+Authorization: Bearer token-an
+Content-Type: application/json
+
+{"title":"Bài của An (đã sửa)"}
+
+### 404 - An sửa bài của Bình (id 2)
+PUT {{base}}/posts/2
+Authorization: Bearer token-an
+Content-Type: application/json
+
+{"title":"Sửa trộm"}
+
+### 403 - An (author) xóa bài
+DELETE {{base}}/posts/2
+Authorization: Bearer token-an
+
+### 204 - Admin xóa bài
+DELETE {{base}}/posts/2
+Authorization: Bearer token-admin
+
+### 500 - Lỗi bất ngờ, không lộ stack trace
+GET {{base}}/debug/error
+Authorization: Bearer token-an
