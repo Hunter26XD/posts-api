@@ -32,5 +32,3 @@ Hoặc mở `test.http` bằng extension REST Client trong VS Code.
 
 Logger đứng đầu và ghi log trong sự kiện `finish`, nên nó đo được toàn bộ thời gian xử lý và thấy status cuối cùng của mọi request, kể cả request bị chặn ở 401/403 hay rơi vào 500. `/health` là route duy nhất khai báo trước `authenticate`; mọi route đăng ký sau đó tự động yêu cầu đăng nhập (deny by default), nên quên gắn guard cho route mới cũng không mở lỗ hổng. `requireRole` chạy sau `authenticate` vì nó cần `req.user`, còn error handler 4 tham số phải đặt cuối cùng để bắt lỗi từ mọi lớp phía trên, ghi stack ở server và chỉ trả cho client thông báo chung.
 
-## Kết quả kiểm thử
-Xem `client-log.txt` (phản hồi phía client) và `server-log.txt` (log của middleware).
